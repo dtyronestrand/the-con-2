@@ -2,14 +2,16 @@ package models
 
 import (
 	"context"
-	"strconv"
 	"time"
+	"uuid"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/model"
 )
 
 type User struct {
-	ID              int64      `json:"id"`
+	model.Model
+	ID              uuid.UUID  `json:"id"`
 	Name            string     `json:"name"`
 	Email           string     `json:"email"`
 	EmailVerifiedAt *time.Time `json:"email_verified_at"`
@@ -17,12 +19,15 @@ type User struct {
 	RememberToken   *string    `json:"-"`
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
+
+	Tasks []Task `json:"tasks,omitzero" model:"has_many,scope=Active"`
+	Notes []Note `json:"notes,omitzero" model:"has_many,scope=Active"`
 }
 
 var _ auth.Authenticatable = User{}
 
 func (u User) AuthIdentifier() string {
-	return strconv.FormatInt(u.ID, 10)
+	return u.ID.String()
 }
 
 func (u User) AuthPassword() string {

@@ -32,9 +32,9 @@ export default defineConfig(({ isSsrBuild }) => ({
     }),
     tailwindcss(),
   ]),
-  ssr: isSsrBuild ? { noExternal: false } : undefined,
+  ssr: isSsrBuild ? { noExternal: true } : undefined,
   server: {
-    host: "0.0.0.0",
+    host: "localhost",
     watch: { ignored: ["**/storage/**"] },
   },
 }));
